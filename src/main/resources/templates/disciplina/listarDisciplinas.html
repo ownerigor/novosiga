@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disciplinas</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="/" class="logo">
+            Novo Siga
+        </a>
+
+        <div class="nav-links">
+            <a href="/alunos/listar">Alunos</a>
+            <a href="/professores/listar">Professores</a>
+            <a href="/cursos/listar">Cursos</a>
+            <a href="/disciplinas/listar" aria-current="page">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1 class="page-title">
+                Disciplinas
+            </h1>
+
+            <p class="page-subtitle">
+                Gerencie as disciplinas e seus respectivos cursos e professores.
+            </p>
+
+        </div>
+
+        <a href="/disciplinas/criar"
+           class="btn btn-primary">
+            + Cadastrar Disciplina
+        </a>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <table class="data-table">
+
+            <thead>
+
+            <tr>
+                <th>Nome</th>
+                <th>Sigla</th>
+                <th>Carga Horária</th>
+                <th>Professor</th>
+                <th>Curso</th>
+                <th>Ações</th>
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            <tr th:each="disciplina : ${disciplina}">
+
+                <td>
+                    <strong th:text="${disciplina.nomeDisciplina}">
+                    </strong>
+                </td>
+
+                <td>
+
+                    <span class="badge"
+                          th:text="${disciplina.siglaDisciplina}">
+                    </span>
+
+                </td>
+
+                <td th:text="${disciplina.cargaHoraria}">
+                </td>
+
+                <td th:text="${disciplina.professor.nomeProfessor}">
+                </td>
+
+                <td th:text="${disciplina.curso.nomeCurso}">
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a class="action-edit"
+                           th:href="@{/disciplinas/editar/{id}(id=${disciplina.idDisciplina})}">
+                            Editar
+                        </a>
+
+                        <a class="action-delete"
+                           th:href="@{/disciplinas/excluir/{id}(id=${disciplina.idDisciplina})}"
+                           onclick="return confirm('Deseja realmente excluir esta disciplina?');">
+                            Excluir
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    Sistema Novo Siga
+</footer>
+
+</body>
+</html>

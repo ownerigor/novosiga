@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+
+        <a href="/"
+           class="logo">
+
+            Novo Siga
+
+        </a>
+
+
+
+        <div class="nav-links">
+
+            <a href="/alunos/listar">
+                Alunos
+            </a>
+
+            <a href="/professores/listar">
+                Professores
+            </a>
+
+            <a href="/cursos/listar">
+                Cursos
+            </a>
+
+            <a href="/disciplinas/listar">
+                Disciplinas
+            </a>
+
+            <a href="/produtos/listar" aria-current="page">
+                Produtos
+            </a>
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+
+<main class="container">
+
+
+    <div class="page-header">
+
+
+        <div>
+
+            <h1 class="page-title">
+                Produtos
+            </h1>
+
+            <p class="page-subtitle">
+                Gerencie os produtos cadastrados no sistema.
+            </p>
+
+        </div>
+
+
+
+        <a href="/produtos/criar"
+           class="btn btn-primary">
+
+            + Cadastrar Produto
+
+        </a>
+
+
+    </div>
+
+
+
+    <div class="table-card">
+
+
+        <table class="data-table">
+
+
+            <thead>
+
+            <tr>
+
+                <th>Foto</th>
+
+                <th>Descrição</th>
+
+                <th>Marca</th>
+
+                <th>Modelo</th>
+
+                <th>Valor</th>
+
+                <th>Ações</th>
+
+            </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+
+            <tr th:each="produto : ${produtos}">
+
+
+                <td>
+
+                    <img th:if="${produto.fotoProduto != null}"
+                         th:src="@{/produtos/foto/{id}(id=${produto.idProduto})}"
+                         class="student-photo"
+                         alt="Foto do produto">
+
+
+                    <span th:if="${produto.fotoProduto == null}"
+                          class="badge">
+
+                        Sem foto
+
+                    </span>
+
+                </td>
+
+
+
+                <td>
+
+                    <strong th:text="${produto.descricaoProduto}">
+                    </strong>
+
+                </td>
+
+
+
+                <td th:text="${produto.marcaProduto}">
+                </td>
+
+
+
+                <td th:text="${produto.modeloProduto}">
+                </td>
+
+
+
+                <td>
+
+                    <span class="badge"
+                          th:text="${'R$ ' + produto.valorProduto}">
+
+                    </span>
+
+                </td>
+
+
+
+                <td>
+
+                    <div class="actions">
+
+
+                        <a class="action-edit"
+                           th:href="@{/produtos/editar/{id}(id=${produto.idProduto})}">
+
+                            Editar
+
+                        </a>
+
+
+
+                        <a class="action-delete"
+                           th:href="@{/produtos/excluir/{id}(id=${produto.idProduto})}"
+                           onclick="return confirm('Deseja realmente excluir este produto?');">
+
+                            Excluir
+
+                        </a>
+
+
+                    </div>
+
+                </td>
+
+
+            </tr>
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</main>
+
+
+
+<footer class="footer">
+
+    Sistema Novo Siga
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário Professor</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="/" class="logo">
+            Novo Siga
+        </a>
+
+        <div class="nav-links">
+            <a href="/alunos/listar">Alunos</a>
+            <a href="/professores/listar" class="active">Professores</a>
+            <a href="/cursos/listar">Cursos</a>
+            <a href="/disciplinas/listar">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <h1>Cadastro de Professor</h1>
+
+            <p>
+                Preencha os dados abaixo para cadastrar o professor.
+            </p>
+
+        </div>
+
+
+        <div class="form-card-body">
+
+            <form th:action="@{/professores/salvar}"
+                  method="POST"
+                  th:object="${professor}">
+
+                <div class="form-error" th:if="${#fields.hasAnyErrors()}">
+                    <p th:each="erro : ${#fields.allErrors()}" th:text="${erro}"></p>
+                </div>
+
+
+                <input type="hidden"
+                       th:field="*{idProfessor}">
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="nomeProfessor">
+                            Nome
+                        </label>
+
+                        <input type="text"
+                               id="nomeProfessor"
+                               th:field="*{nomeProfessor}"
+                               required maxlength="50"
+                               placeholder="Digite o nome completo">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cpfProfessor">
+                            CPF
+                        </label>
+
+                        <input type="text"
+                               id="cpfProfessor"
+                               th:field="*{cpfProfessor}"
+                               required maxlength="14"
+                               placeholder="000.000.000-00">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="rgProfessor">
+                            RG
+                        </label>
+
+                        <input type="text"
+                               id="rgProfessor"
+                               th:field="*{rgProfessor}"
+                               required maxlength="12"
+                               placeholder="Digite o RG">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="telefoneProfessor">
+                            Telefone
+                        </label>
+
+                        <input type="text"
+                               id="telefoneProfessor"
+                               th:field="*{telefoneProfessor}"
+                               required maxlength="15"
+                               placeholder="(00) 00000-0000">
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="enderecoProfessor">
+                            Endereço
+                        </label>
+
+                        <input type="text"
+                               id="enderecoProfessor"
+                               th:field="*{enderecoProfessor}"
+                               required maxlength="40"
+                               placeholder="Digite o endereço">
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="graduacaoProfessor">
+                            Graduação
+                        </label>
+
+                        <input type="text"
+                               id="graduacaoProfessor"
+                               th:field="*{graduacaoProfessor}"
+                               required maxlength="50"
+                               placeholder="Ex.: Ciência da Computação">
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="/professores/listar"
+                       class="btn btn-secondary">
+                        Voltar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Salvar Professor
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    Sistema Novo Siga
+</footer>
+
+</body>
+</html>

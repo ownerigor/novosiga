@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário Aluno</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="/" class="logo">
+            Novo Siga
+        </a>
+
+        <div class="nav-links">
+            <a href="/alunos/listar" class="active">Alunos</a>
+            <a href="/professores/listar">Professores</a>
+            <a href="/cursos/listar">Cursos</a>
+            <a href="/disciplinas/listar">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <h1>Cadastro de Aluno</h1>
+
+            <p>
+                Preencha os dados abaixo para cadastrar o aluno.
+            </p>
+
+        </div>
+
+
+        <div class="form-card-body">
+
+            <form th:action="@{/alunos/salvar}"
+                  method="POST"
+                  th:object="${aluno}"
+                  enctype="multipart/form-data">
+
+
+                <input type="hidden"
+                       th:field="*{idAluno}">
+
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+
+                        <label for="nomeAluno">
+                            Nome completo
+                        </label>
+
+                        <input type="text"
+                               id="nomeAluno"
+                               th:field="*{nomeAluno}"
+                               placeholder="Digite o nome completo">
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="enderecoAluno">
+                            Endereço
+                        </label>
+
+                        <input type="text"
+                               id="enderecoAluno"
+                               th:field="*{enderecoAluno}"
+                               placeholder="Digite o endereço">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cidadeAluno">
+                            Cidade
+                        </label>
+
+                        <input type="text"
+                               id="cidadeAluno"
+                               th:field="*{cidadeAluno}"
+                               placeholder="Digite a cidade">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="estadoAluno">
+                            Estado
+                        </label>
+
+                        <input type="text"
+                               id="estadoAluno"
+                               th:field="*{estadoAluno}"
+                               placeholder="Ex.: SP">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cepAluno">
+                            CEP
+                        </label>
+
+                        <input type="text"
+                               id="cepAluno"
+                               th:field="*{cepAluno}"
+                               placeholder="00000-000">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="telefoneAluno">
+                            Telefone
+                        </label>
+
+                        <input type="text"
+                               id="telefoneAluno"
+                               th:field="*{telefoneAluno}"
+                               placeholder="(00) 00000-0000">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cpfAluno">
+                            CPF
+                        </label>
+
+                        <input type="text"
+                               id="cpfAluno"
+                               th:field="*{cpfAluno}"
+                               placeholder="000.000.000-00">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="idCurso">
+                            Curso
+                        </label>
+
+                        <select id="idCurso"
+                                th:field="*{curso}">
+
+                            <option value="">
+                                Selecione o Curso
+                            </option>
+
+                            <option th:each="curso : ${cursos}"
+                                    th:text="${curso.nomeCurso}"
+                                    th:value="${curso.idCurso}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="foto">
+                            Foto do aluno
+                        </label>
+
+                        <input type="file"
+                               id="foto"
+                               name="foto"
+                               accept="image/*"
+                               class="file-input">
+
+                        <span class="form-help">
+                            Selecione uma imagem para cadastrar como foto do aluno.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="/alunos/listar"
+                       class="btn btn-secondary">
+                        Voltar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Salvar Aluno
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    Sistema Novo Siga
+</footer>
+
+</body>
+</html>

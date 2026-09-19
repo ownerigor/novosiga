@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos | Novo Siga</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="/" class="logo">Novo Siga</a>
+        <div class="nav-links">
+            <a href="/alunos/listar">Alunos</a>
+            <a href="/professores/listar">Professores</a>
+            <a href="/cursos/listar" aria-current="page">Cursos</a>
+            <a href="/disciplinas/listar">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Cursos</h1>
+            <p class="page-subtitle">Gerencie os cursos cadastrados no sistema.</p>
+        </div>
+        <a href="/cursos/criar" class="btn btn-primary">+ Cadastrar Curso</a>
+    </div>
+
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Carga Horária</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="curso : ${cursos}">
+                <td><strong th:text="${curso.nomeCurso}"></strong></td>
+                <td th:text="${curso.descricaoCurso}"></td>
+                <td><span class="badge" th:text="${curso.cargaHoraria + ' horas'}"></span></td>
+                <td>
+                    <div class="actions">
+                        <a class="action-edit" th:href="@{/cursos/editar/{id}(id=${curso.idCurso})}">Editar</a>
+                        <a class="action-delete" th:href="@{/cursos/excluir/{id}(id=${curso.idCurso})}"
+                           onclick="return confirm('Deseja realmente excluir este curso?');">Excluir</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer class="footer">Sistema Novo Siga</footer>
+</body>
+</html>

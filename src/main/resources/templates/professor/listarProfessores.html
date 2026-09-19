@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Professores</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="/" class="logo">
+            Novo Siga
+        </a>
+
+        <div class="nav-links">
+            <a href="/alunos/listar">Alunos</a>
+            <a href="/professores/listar" aria-current="page">Professores</a>
+            <a href="/cursos/listar">Cursos</a>
+            <a href="/disciplinas/listar">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="page-header">
+
+        <div>
+            <h1 class="page-title">
+                Professores
+            </h1>
+
+            <p class="page-subtitle">
+                Gerencie os professores cadastrados no sistema.
+            </p>
+        </div>
+
+        <a href="/professores/criar"
+           class="btn btn-primary">
+            + Cadastrar Professor
+        </a>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <table class="data-table">
+
+            <thead>
+
+            <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>RG</th>
+                <th>Telefone</th>
+                <th>Endereço</th>
+                <th>Graduação</th>
+                <th>Ações</th>
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            <tr th:each="professor : ${professores}">
+
+                <td>
+                    <strong th:text="${professor.nomeProfessor}">
+                    </strong>
+                </td>
+
+                <td th:text="${professor.cpfProfessor}">
+                </td>
+
+                <td th:text="${professor.rgProfessor}">
+                </td>
+
+                <td th:text="${professor.telefoneProfessor}">
+                </td>
+
+                <td th:text="${professor.enderecoProfessor}">
+                </td>
+
+                <td>
+                    <span class="badge"
+                          th:text="${professor.graduacaoProfessor}">
+                    </span>
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a class="action-edit"
+                           th:href="@{/professores/editar/{id}(id=${professor.idProfessor})}">
+                            Editar
+                        </a>
+
+                        <a class="action-delete"
+                           th:href="@{/professores/excluir/{id}(id=${professor.idProfessor})}"
+                           onclick="return confirm('Deseja realmente excluir este professor?');">
+                            Excluir
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    Sistema Novo Siga
+</footer>
+
+</body>
+</html>

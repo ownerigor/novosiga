@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário Disciplina</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="/" class="logo">
+            Novo Siga
+        </a>
+
+        <div class="nav-links">
+            <a href="/alunos/listar">Alunos</a>
+            <a href="/professores/listar">Professores</a>
+            <a href="/cursos/listar">Cursos</a>
+            <a href="/disciplinas/listar" class="active">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <h1>Cadastro de Disciplina</h1>
+
+            <p>
+                Preencha os dados e vincule a disciplina a um professor e curso.
+            </p>
+
+        </div>
+
+
+        <div class="form-card-body">
+
+            <form th:action="@{/disciplinas/salvar}"
+                  method="POST"
+                  th:object="${disciplina}"
+                  enctype="multipart/form-data">
+
+
+                <input type="hidden"
+                       th:field="*{idDisciplina}">
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="nomeDisciplina">
+                            Nome da Disciplina
+                        </label>
+
+                        <input type="text"
+                               id="nomeDisciplina"
+                               th:field="*{nomeDisciplina}"
+                               placeholder="Digite o nome">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="siglaDisciplina">
+                            Sigla
+                        </label>
+
+                        <input type="text"
+                               id="siglaDisciplina"
+                               th:field="*{siglaDisciplina}"
+                               placeholder="Ex.: POO">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cargaHoraria">
+                            Carga Horária
+                        </label>
+
+                        <input type="number"
+                               id="cargaHoraria"
+                               th:field="*{cargaHoraria}"
+                               placeholder="Ex.: 80">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="idProfessor">
+                            Professor
+                        </label>
+
+                        <select id="idProfessor"
+                                th:field="*{professor}">
+
+                            <option value="">
+                                Selecione o Professor
+                            </option>
+
+                            <option th:each="professor : ${professores}"
+                                    th:text="${professor.nomeProfessor}"
+                                    th:value="${professor.idProfessor}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="idCurso">
+                            Curso
+                        </label>
+
+                        <select id="idCurso"
+                                th:field="*{curso}">
+
+                            <option value="">
+                                Selecione o Curso
+                            </option>
+
+                            <option th:each="curso : ${cursos}"
+                                    th:text="${curso.nomeCurso}"
+                                    th:value="${curso.idCurso}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="/disciplinas/listar"
+                       class="btn btn-secondary">
+                        Voltar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Salvar Disciplina
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    Sistema Novo Siga
+</footer>
+
+</body>
+</html>

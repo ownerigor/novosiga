@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alunos</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="/" class="logo">
+            Novo Siga
+        </a>
+
+        <div class="nav-links">
+            <a href="/alunos/listar" aria-current="page">Alunos</a>
+            <a href="/professores/listar">Professores</a>
+            <a href="/cursos/listar">Cursos</a>
+            <a href="/disciplinas/listar">Disciplinas</a>
+            <a href="/produtos/listar">Produtos</a>
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1 class="page-title">
+                Alunos
+            </h1>
+
+            <p class="page-subtitle">
+                Gerencie os alunos cadastrados no sistema.
+            </p>
+
+        </div>
+
+        <a href="/alunos/criar"
+           class="btn btn-primary">
+            + Cadastrar Aluno
+        </a>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <table class="data-table">
+
+            <thead>
+
+            <tr>
+                <th>Foto</th>
+                <th>Nome</th>
+                <th>Endereço</th>
+                <th>Cidade</th>
+                <th>Estado</th>
+                <th>CEP</th>
+                <th>Telefone</th>
+                <th>CPF</th>
+                <th>Curso</th>
+                <th>Ações</th>
+            </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            <tr th:each="aluno : ${alunos}">
+
+                <td>
+
+                    <img th:if="${aluno.fotoAluno != null}"
+                         th:src="@{/alunos/foto/{id}(id=${aluno.idAluno})}"
+                         class="student-photo"
+                         alt="Foto do aluno">
+
+                    <span th:if="${aluno.fotoAluno == null}"
+                          class="badge">
+                        Sem foto
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <strong th:text="${aluno.nomeAluno}">
+                    </strong>
+
+                </td>
+
+
+                <td th:text="${aluno.enderecoAluno}">
+                </td>
+
+
+                <td th:text="${aluno.cidadeAluno}">
+                </td>
+
+
+                <td th:text="${aluno.estadoAluno}">
+                </td>
+
+
+                <td th:text="${aluno.cepAluno}">
+                </td>
+
+
+                <td th:text="${aluno.telefoneAluno}">
+                </td>
+
+
+                <td th:text="${aluno.cpfAluno}">
+                </td>
+
+
+                <td>
+
+                    <span class="badge"
+                          th:text="${aluno.curso != null ? aluno.curso.nomeCurso : 'Sem curso'}">
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <div class="actions">
+
+                        <a class="action-edit"
+                           th:href="@{/alunos/editar/{id}(id=${aluno.idAluno})}">
+                            Editar
+                        </a>
+
+                        <a class="action-delete"
+                           th:href="@{/alunos/excluir/{id}(id=${aluno.idAluno})}"
+                           onclick="return confirm('Deseja realmente excluir este aluno?');">
+                            Excluir
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    Sistema Novo Siga
+</footer>
+
+</body>
+</html>
