@@ -1,0 +1,23 @@
+!<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Acesso ao sistema</h1>
+    <h2 style="text-align: center;">Insira suas credenciais</h2>
+    <form th:action="@{/login}" method="POST">
+        <label for="username">Usuário</label>
+        <input type="text" name="username">
+        <br/><br/>
+        <label for="username">Senha</label>
+        <input type="text" name="password">
+        <br/><br/>
+        <button type="submit">Entrar</button>
+    </form>
+    <p th:if="${param.error}">Nome de usuário ou senha inválidos</p>
+    <p th:if="${param.logout}">Logout efetuado.</p>
+</body>
+</html>
