@@ -58,7 +58,7 @@ public class ProfessorController {
     public String excluir(@PathVariable Integer id){
         professorService.deleteById(id);
 
-        return "redirect:/professor/listar";
+        return "redirect:/professores/listar";
     }
 
     @GetMapping("/editar/{id}")

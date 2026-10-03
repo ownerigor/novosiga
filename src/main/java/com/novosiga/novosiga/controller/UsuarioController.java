@@ -21,8 +21,42 @@ public class UsuarioController {
     }
 
     @PostMapping("/salvar")
-    public String salvar(@ModelAttribute Usuario usuario) {
+    public String salvar(@ModelAttribute Usuario usuario, Model model) {
+        if (estaEmBranco(usuario.getNomeUsuario())
+                || estaEmBranco(usuario.getCpfUsuario())
+                || estaEmBranco(usuario.getLoginUsuario())
+                || estaEmBranco(usuario.getSenhaUsuario())) {
+            model.addAttribute("erro", "Preencha todos os campos obrigatórios.");
+            return "usuario/formularioUsuario";
+        }
+
+        if (!usuario.getCpfUsuario().trim().matches("\\d{11}")) {
+            model.addAttribute("erro", "Informe um CPF com 11 números.");
+            return "usuario/formularioUsuario";
+        }
+
+        if (usuario.getNomeUsuario().trim().length() > 40
+                || usuario.getLoginUsuario().trim().length() > 30
+                || usuario.getSenhaUsuario().length() > 72) {
+            model.addAttribute("erro", "Um ou mais campos excedem o tamanho permitido.");
+            return "usuario/formularioUsuario";
+        }
+
+        if (usuarioService.loginJaCadastrado(usuario.getLoginUsuario())) {
+            model.addAttribute("erro", "Este usuário já está cadastrado.");
+            return "usuario/formularioUsuario";
+        }
+
+        if (usuarioService.cpfJaCadastrado(usuario.getCpfUsuario())) {
+            model.addAttribute("erro", "Este CPF já está cadastrado.");
+            return "usuario/formularioUsuario";
+        }
+
         usuarioService.save(usuario);
         return "redirect:/login";
+    }
+
+    private boolean estaEmBranco(String valor) {
+        return valor == null || valor.isBlank();
     }
 }

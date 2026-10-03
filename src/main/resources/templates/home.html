@@ -23,7 +23,7 @@
     <div class="navbar-container">
 
 
-        <a href="/"
+        <a th:href="@{/home}"
            class="logo">
 
             Novo Siga
@@ -58,6 +58,10 @@
                 Pedidos
             </a>
 
+            <a href="/relatorios/alunos">
+                Relatório
+            </a>
+
         </div>
 
 
@@ -79,7 +83,7 @@
 
         <p>
             Um espaço simples para organizar alunos, professores, cursos,
-            disciplinas, produtos e pedidos.
+            disciplinas, produtos, pedidos e relatórios.
         </p>
 
     </section>
@@ -197,6 +201,40 @@
 
             <p>
                 Crie pedidos para alunos e adicione produtos.
+            </p>
+
+        </a>
+
+        <a href="/relatorios/alunos"
+           class="menu-card">
+
+            <div class="menu-icon">
+                R
+            </div>
+
+            <h2>
+                Alunos por curso
+            </h2>
+
+            <p>
+                Consulte a relação de alunos e seus respectivos cursos.
+            </p>
+
+        </a>
+
+        <a href="/usuarios/criar"
+           class="menu-card">
+
+            <div class="menu-icon">
+                U
+            </div>
+
+            <h2>
+                Novo usuário
+            </h2>
+
+            <p>
+                Cadastre um novo usuário para acessar o sistema.
             </p>
 
         </a>

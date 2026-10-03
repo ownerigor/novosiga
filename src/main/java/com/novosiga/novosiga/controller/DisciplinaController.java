@@ -30,7 +30,7 @@ public class DisciplinaController {
     public String salvar(@ModelAttribute Disciplina disciplina){
         disciplinaService.save(disciplina);
 
-        return "redirect:/disciplina/listarDisciplinas";
+        return "redirect:/disciplinas/listar";
     }
 
     @GetMapping("/listar")
@@ -55,7 +55,7 @@ public class DisciplinaController {
     public String excluir(@PathVariable Integer id){
         disciplinaService.deleteById(id);
 
-        return "redirect:/disciplina/listarDisciplinas";
+        return "redirect:/disciplinas/listar";
     }
 
     @GetMapping("/editar/{id}")

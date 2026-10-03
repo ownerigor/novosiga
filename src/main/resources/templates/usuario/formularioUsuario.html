@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de usuário | Novo Siga</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <a th:href="@{/}" class="logo">Novo Siga</a>
+
+        <div class="nav-links">
+            <a th:href="@{/login}">Entrar</a>
+            <a th:href="@{/usuarios/criar}" aria-current="page">Cadastre-se</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h1>Cadastro de usuário</h1>
+            <p>Preencha os dados abaixo para criar seu acesso ao sistema.</p>
+        </div>
+
+        <div class="form-card-body">
+            <div class="alert alert-danger" role="alert" th:if="${erro}" th:text="${erro}"></div>
+
+            <form th:action="@{/usuarios/salvar}"
+                  method="post"
+                  th:object="${usuario}">
+
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="nomeUsuario">Nome completo</label>
+                        <input type="text"
+                               id="nomeUsuario"
+                               th:field="*{nomeUsuario}"
+                               maxlength="40"
+                               required
+                               autocomplete="name"
+                               placeholder="Digite seu nome completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpfUsuario">CPF</label>
+                        <input type="text"
+                               id="cpfUsuario"
+                               th:field="*{cpfUsuario}"
+                               maxlength="11"
+                               inputmode="numeric"
+                               required
+                               placeholder="Somente números">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginUsuario">Usuário</label>
+                        <input type="text"
+                               id="loginUsuario"
+                               th:field="*{loginUsuario}"
+                               maxlength="30"
+                               required
+                               autocomplete="username"
+                               placeholder="Escolha um usuário">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="senhaUsuario">Senha</label>
+                        <input type="password"
+                               id="senhaUsuario"
+                               th:field="*{senhaUsuario}"
+                               maxlength="72"
+                               required
+                               autocomplete="new-password"
+                               placeholder="Crie uma senha">
+                        <span class="form-help">Use uma senha segura, com letras, números e símbolos.</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/}" class="btn btn-secondary">Voltar</a>
+                    <button type="submit" class="btn btn-success">Cadastrar usuário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">Sistema Novo Siga</footer>
+
+</body>
+</html>

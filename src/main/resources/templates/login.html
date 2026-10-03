@@ -1,23 +1,82 @@
-!<!doctype html>
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Novo Siga</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
-    <h1 style="text-align: center;">Acesso ao sistema</h1>
-    <h2 style="text-align: center;">Insira suas credenciais</h2>
-    <form th:action="@{/login}" method="POST">
-        <label for="username">Usuário</label>
-        <input type="text" name="username">
-        <br/><br/>
-        <label for="username">Senha</label>
-        <input type="text" name="password">
-        <br/><br/>
-        <button type="submit">Entrar</button>
-    </form>
-    <p th:if="${param.error}">Nome de usuário ou senha inválidos</p>
-    <p th:if="${param.logout}">Logout efetuado.</p>
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <a th:href="@{/}" class="logo">Novo Siga</a>
+
+        <div class="nav-links">
+            <a th:href="@{/usuarios/criar}">Cadastre-se</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container auth-container">
+    <div class="form-card auth-card">
+        <div class="form-card-header">
+            <span class="eyebrow form-eyebrow">Acesso ao sistema</span>
+            <h1>Entre na sua conta</h1>
+            <p>Informe suas credenciais para continuar.</p>
+        </div>
+
+        <div class="form-card-body">
+            <div class="alert alert-danger" role="alert" th:if="${param.error}">
+                Usuário ou senha inválidos.
+            </div>
+
+            <div class="alert alert-success" role="status" th:if="${param.logout}">
+                Saída realizada com sucesso.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-grid single-column">
+                    <div class="form-group">
+                        <label for="username">Usuário</label>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               autocomplete="username"
+                               required
+                               autofocus
+                               placeholder="Digite seu usuário">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               autocomplete="current-password"
+                               required
+                               placeholder="Digite sua senha">
+                    </div>
+                </div>
+
+                <div class="form-actions auth-actions">
+                    <a th:href="@{/}" class="btn btn-secondary">Voltar</a>
+                    <button type="submit" class="btn btn-success">Entrar</button>
+                </div>
+            </form>
+
+            <p class="auth-link">
+                Ainda não possui acesso?
+                <a th:href="@{/usuarios/criar}">Cadastre-se</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">Sistema Novo Siga</footer>
+
 </body>
 </html>

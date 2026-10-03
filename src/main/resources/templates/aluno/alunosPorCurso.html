@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alunos por curso | Novo Siga</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <a th:href="@{/home}" class="logo">Novo Siga</a>
+
+        <div class="nav-links">
+            <a th:href="@{/alunos/listar}" aria-current="page">Alunos</a>
+            <a th:href="@{/professores/listar}">Professores</a>
+            <a th:href="@{/cursos/listar}">Cursos</a>
+            <a th:href="@{/disciplinas/listar}">Disciplinas</a>
+            <a th:href="@{/produtos/listar}">Produtos</a>
+            <a th:href="@{/pedidos/criar}">Pedidos</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Alunos por curso</h1>
+            <p class="page-subtitle">Consulte os alunos vinculados a cada curso.</p>
+        </div>
+
+        <a th:href="@{/alunos/listar}" class="btn btn-secondary">Voltar para alunos</a>
+    </div>
+
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Aluno</th>
+                <th>Curso</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="aluno : ${alunos}">
+                <td><strong th:text="${aluno.nomeAluno}">Nome do aluno</strong></td>
+                <td><span class="badge" th:text="${aluno.nomeCurso}">Nome do curso</span></td>
+            </tr>
+
+            <tr class="empty-row" th:if="${#lists.isEmpty(alunos)}">
+                <td colspan="2">Nenhum aluno vinculado a um curso.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer class="footer">Sistema Novo Siga</footer>
+
+</body>
+</html>

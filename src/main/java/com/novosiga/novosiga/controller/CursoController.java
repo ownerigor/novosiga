@@ -45,7 +45,7 @@ public class CursoController {
     public String excluir(@PathVariable Integer id){
         cursoService.deleteById(id);
 
-        return "redirect:/curso/listar";
+        return "redirect:/cursos/listar";
     }
 
     @GetMapping("/editar/{id}")

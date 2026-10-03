@@ -18,8 +18,21 @@ public class UsuarioService {
     private PasswordEncoder passwordEncoder;
 
     public Usuario save(Usuario usuario) {
+        usuario.setIdUsuario(null);
+        usuario.setRole("ROLE_USER");
+        usuario.setNomeUsuario(usuario.getNomeUsuario().trim());
+        usuario.setCpfUsuario(usuario.getCpfUsuario().trim());
+        usuario.setLoginUsuario(usuario.getLoginUsuario().trim());
         usuario.setSenhaUsuario(passwordEncoder.encode(usuario.getSenhaUsuario()));
         return usuarioRepository.save(usuario);
+    }
+
+    public boolean loginJaCadastrado(String login) {
+        return usuarioRepository.existsByLoginUsuario(login.trim());
+    }
+
+    public boolean cpfJaCadastrado(String cpf) {
+        return usuarioRepository.existsByCpfUsuario(cpf.trim());
     }
 
     public List<Usuario> findAll() {
