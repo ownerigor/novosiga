@@ -5,7 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novo Siga</title>
+    <meta name="description" content="Portal Novo Siga para informações acadêmicas, cursos, serviços e acesso à comunidade.">
+    <title>Portal acadêmico e informações da faculdade | Novo Siga</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
@@ -16,6 +17,7 @@
         <a th:href="@{/}" class="logo" aria-current="page">Novo Siga</a>
 
         <div class="nav-links">
+            <a th:href="@{/faculdade}">A faculdade</a>
             <a th:href="@{/login}">Entrar</a>
             <a th:href="@{/usuarios/criar}">Cadastre-se</a>
         </div>
@@ -33,6 +35,7 @@
 
         <div class="hero-actions">
             <a th:href="@{/login}" class="btn btn-light">Acessar o sistema</a>
+            <a th:href="@{/faculdade}" class="btn btn-ghost">Conhecer a faculdade</a>
             <a th:href="@{/usuarios/criar}" class="btn btn-ghost">Criar conta</a>
         </div>
     </section>

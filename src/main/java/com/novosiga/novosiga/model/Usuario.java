@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Setter
 @Getter
@@ -30,4 +33,12 @@ public class Usuario {
     private String senhaUsuario;
 
     private String role = "ROLE_USER";
+
+    @ManyToMany
+    @JoinTable(
+            name = "usuario_produto_carrinho",
+            joinColumns = @JoinColumn(name = "idUsuario_fk"),
+            inverseJoinColumns = @JoinColumn(name = "idProduto_fk")
+    )
+    private List<Produto> produtosCarrinho = new ArrayList<>();
 }

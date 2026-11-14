@@ -30,6 +30,8 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers(HttpMethod.GET, "/usuarios/criar")
                         .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/faculdade")
+                        .permitAll()
                         .requestMatchers(HttpMethod.POST, "/usuarios/salvar")
                         .permitAll()
                         .anyRequest().authenticated())

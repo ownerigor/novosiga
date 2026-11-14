@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carrinho de compras pessoal do usuário autenticado no Novo Siga.">
+    <title>Meu carrinho da Atlética | Novo Siga</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar" aria-label="Navegação principal">
+    <div class="navbar-container">
+        <a th:href="@{/home}" class="logo">Novo Siga</a>
+        <div class="nav-links">
+            <span class="user-chip" th:text="${usuario.nomeUsuario}">Usuário</span>
+            <a th:href="@{/faculdade}">A faculdade</a>
+            <a th:href="@{/atletica/produtos}">Loja da Atlética</a>
+            <a th:href="@{/atletica/carrinho}" aria-current="page">Carrinho</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow page-eyebrow">Carrinho de <span th:text="${usuario.loginUsuario}">usuário</span></span>
+            <h1 class="page-title">Meu carrinho</h1>
+            <p class="page-subtitle" th:text="${'Itens selecionados por ' + usuario.nomeUsuario + '.'}">Itens do usuário.</p>
+        </div>
+        <a th:href="@{/atletica/produtos}" class="btn btn-secondary">Continuar comprando</a>
+    </div>
+
+    <div class="alert alert-success" role="status" th:if="${param.removido}">
+        Produto removido do carrinho.
+    </div>
+
+    <div class="table-card cart-table">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Valor</th>
+                <th>Ação</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="produto : ${produtos}">
+                <td><strong th:text="${produto.descricaoProduto}">Produto</strong></td>
+                <td th:text="${produto.marcaProduto}">Marca</td>
+                <td th:text="${produto.modeloProduto}">Modelo</td>
+                <td><span class="badge" th:text="${'R$ ' + produto.valorProduto}">R$ 0,00</span></td>
+                <td>
+                    <form th:action="@{/atletica/carrinho/remover/{id}(id=${produto.idProduto})}" method="post">
+                        <button type="submit" class="action-delete order-remove">Remover</button>
+                    </form>
+                </td>
+            </tr>
+            <tr class="empty-row" th:if="${#lists.isEmpty(produtos)}">
+                <td colspan="5">Seu carrinho está vazio.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary">
+        <span>Total do carrinho</span>
+        <strong th:text="${'R$ ' + total}">R$ 0,00</strong>
+    </div>
+
+    <div class="section-heading">Links relacionados</div>
+    <nav class="related-links" aria-label="Links relacionados">
+        <a th:href="@{/atletica/produtos}" class="related-link">
+            <strong>Mais produtos</strong>
+            <span>Volte à lista da Atlética para escolher outros itens.</span>
+        </a>
+        <a th:href="@{/faculdade}" class="related-link">
+            <strong>Informações da faculdade</strong>
+            <span>Consulte cursos e caminhos úteis para a comunidade.</span>
+        </a>
+    </nav>
+</main>
+
+<footer class="footer">Sistema Novo Siga</footer>
+</body>
+</html>

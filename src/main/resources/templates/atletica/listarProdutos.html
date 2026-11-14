@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Produtos da Atlética disponíveis para usuários do Novo Siga.">
+    <title>Produtos da Atlética | Novo Siga</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar" aria-label="Navegação principal">
+    <div class="navbar-container">
+        <a th:href="@{/home}" class="logo">Novo Siga</a>
+        <div class="nav-links">
+            <span class="user-chip" th:text="${usuario.nomeUsuario}">Usuário</span>
+            <a th:href="@{/faculdade}">A faculdade</a>
+            <a th:href="@{/atletica/produtos}" aria-current="page">Loja da Atlética</a>
+            <a th:href="@{/atletica/carrinho}" th:text="${'Carrinho (' + quantidadeCarrinho + ')'}">Carrinho</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow page-eyebrow">Comunidade acadêmica</span>
+            <h1 class="page-title">Produtos da Atlética</h1>
+            <p class="page-subtitle">Escolha um produto e adicione-o ao carrinho vinculado ao seu usuário.</p>
+        </div>
+        <a th:href="@{/atletica/carrinho}" class="btn btn-primary">Ver carrinho</a>
+    </div>
+
+    <div class="alert alert-success" role="status" th:if="${param.adicionado}">
+        Produto adicionado ao carrinho.
+    </div>
+
+    <section class="product-grid" aria-label="Lista de produtos da Atlética">
+        <article class="product-card" th:each="produto : ${produtos}">
+            <div class="product-image-wrap">
+                <img th:if="${produto.fotoProduto != null}"
+                     th:src="@{/produtos/foto/{id}(id=${produto.idProduto})}"
+                     th:alt="${'Foto de ' + produto.descricaoProduto}"
+                     class="product-image">
+                <span th:if="${produto.fotoProduto == null}" class="product-placeholder" aria-hidden="true">A</span>
+            </div>
+            <div class="product-card-body">
+                <span class="product-meta" th:text="${produto.marcaProduto + ' · ' + produto.modeloProduto}">Marca · Modelo</span>
+                <h2 th:text="${produto.descricaoProduto}">Produto</h2>
+                <strong class="product-price" th:text="${'R$ ' + produto.valorProduto}">R$ 0,00</strong>
+                <form th:action="@{/atletica/carrinho/adicionar/{id}(id=${produto.idProduto})}" method="post">
+                    <button type="submit" class="btn btn-success product-action">Adicionar ao carrinho</button>
+                </form>
+            </div>
+        </article>
+
+        <div class="card empty-card" th:if="${#lists.isEmpty(produtos)}">
+            <div class="card-body">
+                <h2>Nenhum produto disponível</h2>
+                <p>Os produtos da Atlética aparecerão aqui após o cadastro.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-heading">Links relacionados</div>
+    <nav class="related-links" aria-label="Links relacionados">
+        <a th:href="@{/faculdade}" class="related-link">
+            <strong>Conheça a faculdade</strong>
+            <span>Veja cursos e informações abertas à comunidade.</span>
+        </a>
+        <a th:href="@{/home}" class="related-link">
+            <strong>Painel acadêmico</strong>
+            <span>Retorne aos serviços principais do Novo Siga.</span>
+        </a>
+    </nav>
+</main>
+
+<footer class="footer">Sistema Novo Siga</footer>
+</body>
+</html>
