@@ -36,7 +36,7 @@
     </div>
 
     <section class="product-grid" aria-label="Lista de produtos da Atlética">
-        <article class="product-card" th:each="produto : ${produtos}">
+        <article class="product-card" th:each="produto : ${produtos}" th:id="|produto-${produto.idProduto}|">
             <div class="product-image-wrap">
                 <img th:if="${produto.fotoProduto != null}"
                      th:src="@{/produtos/foto/{id}(id=${produto.idProduto})}"

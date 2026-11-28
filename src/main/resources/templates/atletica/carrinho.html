@@ -48,7 +48,8 @@
             </thead>
             <tbody>
             <tr th:each="produto : ${produtos}">
-                <td><strong th:text="${produto.descricaoProduto}">Produto</strong></td>
+                <td><a th:href="@{/atletica/produtos} + '#produto-' + ${produto.idProduto}"
+                       th:text="${produto.descricaoProduto}">Ver produto no catálogo</a></td>
                 <td th:text="${produto.marcaProduto}">Marca</td>
                 <td th:text="${produto.modeloProduto}">Modelo</td>
                 <td><span class="badge" th:text="${'R$ ' + produto.valorProduto}">R$ 0,00</span></td>

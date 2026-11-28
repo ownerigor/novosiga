@@ -268,6 +268,8 @@ a { -webkit-tap-highlight-color: transparent; }
 .product-meta { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .product-price { display: block; margin-bottom: 18px; color: var(--accent); font-family: Manrope, 'Segoe UI', sans-serif; font-size: 21px; }
 .product-action { width: 100%; }
+.product-card:target { outline: 3px solid var(--accent); scroll-margin-top: 1rem; }
+.cart-table td a { color: var(--accent); font-weight: 700; }
 .cart-summary { display: flex; align-items: center; justify-content: flex-end; gap: 24px; padding: 24px 2px 0; }
 .cart-summary span { color: var(--muted); font-size: 13px; }
 .cart-summary strong { font-family: Manrope, 'Segoe UI', sans-serif; font-size: 24px; }
